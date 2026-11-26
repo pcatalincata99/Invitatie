@@ -1,0 +1,1215 @@
+
+<!DOCTYPE html>
+<html lang="ro" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitație Nuntă & Botez — Cătălin, Larisa & Pavel Iris-Maia</title>
+
+    <!-- Google Fonts: Cormorant Garamond (Serif elegant) & Plus Jakarta Sans (Modern curat) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+	<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Canvas Confetti pentru celebrarea confirmării RSVP -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        ivory: '#FAF8F5',
+                        champagne: '#EFE8DC',
+                        gold: '#B89768',
+                        goldDark: '#9A7B4F',
+                        sage: '#6E7F6E',
+                        sageDark: '#526152',
+                        charcoal: '#2C2A29',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(1.5deg); }
+        }
+        @keyframes pulseGold {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(184, 151, 104, 0.45); }
+            50% { box-shadow: 0 0 0 14px rgba(184, 151, 104, 0); }
+        }
+        .animate-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+        .wax-seal {
+            background: radial-gradient(circle at 30% 30%, #cbb086, #9a7b4f 75%, #7c6038 100%);
+            animation: pulseGold 2.8s infinite;
+        }
+        .paper-texture {
+            background-image: radial-gradient(rgba(184, 151, 104, 0.08) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-ivory text-charcoal font-sans antialiased selection:bg-gold/20 selection:text-charcoal overflow-x-hidden">
+
+    <!-- =====================================================================
+         CONFIGURAȚIE GLOBALĂ (SE POATE MODIFICA DIN PANOU ȘI SALVA ÎN HTML)
+         ===================================================================== -->
+    <script id="invitation-config" type="application/json">
+    {
+        "dateText": "Sâmbătă, 22 August 2026",
+        "countdownDate": "2026-08-22T15:00",
+        "city": "Brașov",
+        "nasiCununie": "Andrei & Elena Popescu",
+        "nasiBotez": "Mihai & Ioana Ionescu",
+        "parintiMire": "Ion & Maria",
+        "parintiMireasa": "Vasile & Ana",
+        "churchTime": "Ora 15:00",
+        "churchName": "Biserica Sfântul Nicolae, Brașov",
+        "partyTime": "Ora 18:30",
+        "partyName": "Salonul Grand Ballroom, Brașov",
+        "rsvpDeadline": "1 August 2026",
+        "adminEmail": "",
+        "adminWhatsapp": ""
+    }
+    </script>
+
+    <!-- =====================================================================
+         1. ECRAN DE DESCHIDERE CU SIGILIU DE CEARĂ
+         ===================================================================== -->
+    <div id="envelope-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-ivory paper-texture transition-all duration-1000 ease-in-out px-6 text-center">
+        <svg class="absolute top-0 left-0 w-44 sm:w-64 h-auto text-gold/30 pointer-events-none" viewBox="0 0 200 200" fill="none">
+            <path d="M10 180C20 110 70 40 180 10M30 190C50 130 100 70 190 40" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="85" cy="65" r="4" fill="currentColor"/>
+            <circle cx="120" cy="42" r="3" fill="currentColor"/>
+            <circle cx="52" cy="110" r="3.5" fill="currentColor"/>
+        </svg>
+        <svg class="absolute bottom-0 right-0 w-44 sm:w-64 h-auto text-gold/30 rotate-180 pointer-events-none" viewBox="0 0 200 200" fill="none">
+            <path d="M10 180C20 110 70 40 180 10M30 190C50 130 100 70 190 40" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="85" cy="65" r="4" fill="currentColor"/>
+            <circle cx="120" cy="42" r="3" fill="currentColor"/>
+        </svg>
+
+        <div class="max-w-lg mx-auto space-y-6">
+            <p class="uppercase tracking-[0.35em] text-xs sm:text-sm text-goldDark font-medium">Invitație Specială</p>
+            <h1 class="font-serif text-4xl sm:text-6xl font-normal tracking-wide text-charcoal leading-tight">
+                Cătălin <span class="italic text-gold">&amp;</span> Larisa
+                <span class="block text-xl sm:text-2xl mt-2 text-sageDark font-normal">împreună cu micuța <span class="italic font-semibold text-goldDark">Pavel Iris-Maia</span></span>
+            </h1>
+            <p id="cover-date-display" class="text-sm sm:text-base text-charcoal/70 tracking-widest uppercase">
+                Sâmbătă, 22 August 2026 • Brașov
+            </p>
+
+            <div class="pt-6 pb-4 flex flex-col items-center">
+                <button onclick="openInvitation()" aria-label="Deschide invitația" class="wax-seal group relative w-28 h-28 sm:w-32 sm:h-32 rounded-full flex flex-col items-center justify-center text-ivory shadow-2xl transition-transform duration-500 hover:scale-105 active:scale-95 cursor-pointer border-4 border-gold/40">
+                    <span class="font-serif text-3xl sm:text-4xl italic tracking-wider font-semibold">C&amp;L</span>
+                    <span class="text-[10px] uppercase tracking-[0.2em] mt-1 opacity-90 group-hover:opacity-100">Deschide</span>
+                </button>
+            </div>
+
+            <p class="text-xs text-charcoal/50 italic">Apasă pe sigiliu pentru a deschide invitația</p>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         BUTOANE FLOTANTE (MUZICĂ PENTRU TOȚI + ADMIN DOAR LA ?admin=1)
+         ===================================================================== -->
+    <div class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5">
+        <!-- Toggle Muzică Ambientală (Vizibil pentru toți invitații) -->
+        <button id="music-toggle-btn" onclick="toggleAmbientMusic()" title="Muzică ambientală" class="p-3.5 rounded-full bg-white/90 backdrop-blur-md border border-gold/30 text-charcoal shadow-lg hover:bg-champagne transition-all cursor-pointer flex items-center justify-center">
+            <i id="music-icon" data-lucide="volume-x" class="w-5 h-5 text-goldDark"></i>
+        </button>
+
+        <!-- Controale Admin (Vizibile doar când link-ul are ?admin=1 sau în modul de previzualizare) -->
+        <div id="admin-controls" class="hidden items-center gap-2.5">
+            <button onclick="toggleGuestsModal()" class="relative flex items-center gap-2 px-4 py-3.5 rounded-full bg-sageDark text-ivory shadow-lg hover:bg-charcoal transition-all cursor-pointer text-xs font-medium tracking-wider uppercase">
+                <i data-lucide="users" class="w-4 h-4 text-champagne"></i>
+                <span class="hidden sm:inline">Listă Invitați</span>
+                <span id="floating-total-guests" class="px-2 py-0.5 rounded-full bg-gold text-white text-[11px] font-bold">0</span>
+            </button>
+
+            <button onclick="toggleEditorDrawer()" class="flex items-center gap-2 px-4 py-3.5 rounded-full bg-charcoal text-ivory shadow-lg hover:bg-goldDark transition-all cursor-pointer text-xs font-medium tracking-wider uppercase">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-gold"></i>
+                <span class="hidden sm:inline">Personalizează</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL BAZĂ DE DATE INVITAȚI (TABEL RSVP + EXPORT CSV)
+         ===================================================================== -->
+    <div id="guests-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/60 backdrop-blur-sm p-4 sm:p-6">
+        <div class="bg-white w-full max-w-4xl max-h-[90vh] rounded-3xl shadow-2xl border border-gold/30 flex flex-col overflow-hidden">
+            <div class="p-6 border-b border-champagne bg-ivory flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <p class="uppercase tracking-[0.2em] text-[10px] text-goldDark font-semibold">Panou Admin • Bază de Date</p>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">Evidență Invitați &amp; Confirmări</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="exportGuestsCSV()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sage text-white text-xs font-medium hover:bg-sageDark transition-colors cursor-pointer shadow-sm">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>Export Excel (CSV)</span>
+                    </button>
+                    <button onclick="toggleGuestsModal()" class="p-2 rounded-full hover:bg-champagne text-charcoal transition-colors cursor-pointer">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 p-5 bg-champagne/40 border-b border-gold/20 text-center">
+                <div class="bg-white rounded-2xl p-3.5 border border-gold/20 shadow-sm">
+                    <span id="stat-confirmed-persons" class="block font-serif text-2xl sm:text-4xl font-bold text-sageDark">0</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-wider text-charcoal/70 font-medium">Persoane Confirmate</span>
+                </div>
+                <div class="bg-white rounded-2xl p-3.5 border border-gold/20 shadow-sm">
+                    <span id="stat-confirmed-families" class="block font-serif text-2xl sm:text-4xl font-bold text-goldDark">0</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-wider text-charcoal/70 font-medium">Confirmări (Familii)</span>
+                </div>
+                <div class="bg-white rounded-2xl p-3.5 border border-gold/20 shadow-sm">
+                    <span id="stat-declined-families" class="block font-serif text-2xl sm:text-4xl font-bold text-charcoal/60">0</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-wider text-charcoal/70 font-medium">Nu pot participa</span>
+                </div>
+            </div>
+
+            <div class="p-5 overflow-auto flex-1">
+                <div class="overflow-x-auto rounded-2xl border border-gold/20">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-ivory border-b border-gold/20 text-[11px] uppercase tracking-wider text-charcoal/70">
+                                <th class="py-3.5 px-4 font-semibold">#</th>
+                                <th class="py-3.5 px-4 font-semibold">Nume Invitat / Familie</th>
+                                <th class="py-3.5 px-4 font-semibold">Status</th>
+                                <th class="py-3.5 px-4 font-semibold text-center">Nr. Persoane</th>
+                                <th class="py-3.5 px-4 font-semibold">Mesaj / Urare</th>
+                                <th class="py-3.5 px-4 font-semibold">Data Confirmării</th>
+                                <th class="py-3.5 px-4 font-semibold text-right">Acțiune</th>
+                            </tr>
+                        </thead>
+                        <tbody id="guests-table-body" class="divide-y divide-champagne bg-white"></tbody>
+                    </table>
+                </div>
+                <div id="empty-db-message" class="hidden text-center py-12 text-charcoal/50 text-sm">
+                    Nu există încă nicio confirmare înregistrată local. Pentru a primi confirmările de la distanță pe telefon/email, configurează Email-ul sau WhatsApp-ul în panoul „Personalizează”.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         PANOU LATERAL DE PERSONALIZARE & PUBLICARE ONLINE (ADMIN)
+         ===================================================================== -->
+    <aside id="editor-drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-white shadow-2xl border-l border-gold/20 transform translate-x-full transition-transform duration-300 ease-in-out overflow-y-auto p-6">
+        <div class="flex items-center justify-between pb-4 border-b border-champagne">
+            <div>
+                <span class="text-[10px] uppercase tracking-widest text-goldDark font-bold">Mod Administrator (?admin=1)</span>
+                <h3 class="font-serif text-2xl font-semibold text-charcoal">Personalizează &amp; Publică</h3>
+            </div>
+            <button onclick="toggleEditorDrawer()" class="p-2 rounded-full hover:bg-champagne text-charcoal cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div id="admin-auth-box" class="mt-5 p-4 rounded-2xl bg-ivory border border-gold/30 space-y-3">
+            <p class="text-xs font-bold uppercase tracking-wider text-goldDark">Autentificare administrator</p>
+            <p id="admin-auth-status" class="text-xs text-charcoal/70">Autentifică-te cu utilizatorul din Supabase pentru a salva modificări și gestiona confirmările.</p>
+            <div id="admin-login-fields" class="space-y-2">
+                <input type="email" id="admin-login-email" autocomplete="username" placeholder="Email administrator" class="w-full px-3 py-2.5 rounded-xl border border-gold/30 bg-white text-sm">
+                <input type="password" id="admin-login-password" autocomplete="current-password" placeholder="Parolă" class="w-full px-3 py-2.5 rounded-xl border border-gold/30 bg-white text-sm">
+                <button type="button" onclick="adminSignIn()" class="w-full py-2.5 rounded-xl bg-charcoal text-white font-semibold hover:bg-goldDark">Autentificare</button>
+            </div>
+            <button type="button" id="admin-logout-btn" onclick="adminSignOut()" class="hidden w-full py-2 rounded-xl border border-charcoal/20 text-charcoal text-xs font-semibold">Deconectare</button>
+        </div>
+        <form id="customizer-form" class="space-y-4 mt-5 text-sm">
+            <!-- Secțiune Notificări RSVP la distanță -->
+            <div class="p-4 rounded-2xl bg-sage/10 border border-sage/30 space-y-3">
+                <p class="text-xs font-bold uppercase tracking-wider text-sageDark flex items-center gap-1.5">
+                    <i data-lucide="bell-ring" class="w-4 h-4"></i>
+                    Primire Confirmări Online (RSVP)
+                </p>
+                <p class="text-[11px] text-charcoal/70 leading-relaxed">
+                    Când invitații accesează link-ul de pe telefonul lor, confirmările îți vor fi trimise direct aici:
+                </p>
+                <div>
+                    <label class="block text-[11px] font-semibold text-charcoal/80 mb-1">Email-ul tău (primești confirmările gratuit prin FormSubmit)</label>
+                    <input type="email" id="input-admin-email" placeholder="ex: catalin.larisa@gmail.com" oninput="updateInvitationData()" class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-white text-xs focus:outline-none focus:border-gold">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-semibold text-charcoal/80 mb-1">Sau Nr. WhatsApp (opțional, format: 407xxxxxxxx)</label>
+                    <input type="text" id="input-admin-whatsapp" placeholder="ex: 40722123456" oninput="updateInvitationData()" class="w-full px-3 py-2 rounded-xl border border-gold/30 bg-white text-xs focus:outline-none focus:border-gold">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1">Data Evenimentului (Text)</label>
+                <input type="text" id="input-date-text" value="Sâmbătă, 22 August 2026" oninput="updateInvitationData()" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/30 bg-ivory focus:outline-none focus:border-gold">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1">Data și Ora pentru Cronometru</label>
+                <input type="datetime-local" id="input-countdown-date" value="2026-08-22T15:00" onchange="updateInvitationData()" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/30 bg-ivory focus:outline-none focus:border-gold">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1">Oraș / Regiune</label>
+                <input type="text" id="input-city" value="Brașov" oninput="updateInvitationData()" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/30 bg-ivory focus:outline-none focus:border-gold">
+            </div>
+
+            <div class="pt-2 border-t border-champagne">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-goldDark mb-1">Nașii de Cununie</label>
+                <input type="text" id="input-nasi-cununie" value="Andrei &amp; Elena Popescu" oninput="updateInvitationData()" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/30 bg-ivory focus:outline-none focus:border-gold">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-goldDark mb-1">Nașii de Botez (Pavel Iris-Maia)</label>
+                <input type="text" id="input-nasi-botez" value="Mihai &amp; Ioana Ionescu" oninput="updateInvitationData()" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/30 bg-ivory focus:outline-none focus:border-gold">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1">Părinții Mirelui</label>
+                    <input type="text" id="input-parinti-mire" value="Ion &amp; Maria" oninput="updateInvitationData()" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/30 bg-ivory focus:outline-none focus:border-gold">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1">Părinții Miresei</label>
+                    <input type="text" id="input-parinti-mireasa" value="Vasile &amp; Ana" oninput="updateInvitationData()" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/30 bg-ivory focus:outline-none focus:border-gold">
+                </div>
+            </div>
+
+            <div class="pt-2 border-t border-champagne">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-goldDark mb-1">Ceremonia Religioasă (Nuntă &amp; Botez)</label>
+                <input type="text" id="input-church-time" value="Ora 15:00" oninput="updateInvitationData()" class="w-full px-3.5 py-2 rounded-xl border border-gold/30 bg-ivory mb-2 focus:outline-none focus:border-gold">
+                <input type="text" id="input-church-name" value="Biserica Sfântul Nicolae, Brașov" oninput="updateInvitationData()" class="w-full px-3.5 py-2 rounded-xl border border-gold/30 bg-ivory focus:outline-none focus:border-gold">
+            </div>
+
+            <div class="pt-2 border-t border-champagne">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-goldDark mb-1">Petrecerea</label>
+                <input type="text" id="input-party-time" value="Ora 18:30" oninput="updateInvitationData()" class="w-full px-3.5 py-2 rounded-xl border border-gold/30 bg-ivory mb-2 focus:outline-none focus:border-gold">
+                <input type="text" id="input-party-name" value="Salonul Grand Ballroom, Brașov" oninput="updateInvitationData()" class="w-full px-3.5 py-2 rounded-xl border border-gold/30 bg-ivory focus:outline-none focus:border-gold">
+            </div>
+
+            <div class="pt-2 border-t border-champagne">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1">Dată Limită Confirmare (RSVP)</label>
+                <input type="text" id="input-rsvp-deadline" value="1 August 2026" oninput="updateInvitationData()" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/30 bg-ivory focus:outline-none focus:border-gold">
+            </div>
+
+            <div class="pt-3 border-t border-champagne space-y-2.5">
+                <button type="button" id="save-config-btn" onclick="saveInvitationSettings()" class="w-full py-3.5 px-4 rounded-xl bg-sageDark text-white font-semibold hover:bg-charcoal transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-md">
+                    <i data-lucide="save" class="w-4 h-4"></i>
+                    <span>Salvează modificările</span>
+                </button>
+                <p class="text-[11px] text-charcoal/60 text-center">Salvează online numele nașilor și toate setările acestui panou pentru toți vizitatorii.</p>
+            </div>
+
+            <!-- Export fișier HTML gata de urcat pe Netlify / Tiiny.host -->
+            <div class="pt-3 border-t border-champagne space-y-2.5">
+                <button type="button" onclick="downloadUpdatedHTML()" class="w-full py-3.5 px-4 rounded-xl bg-goldDark text-white font-semibold hover:bg-charcoal transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-md">
+                    <i data-lucide="file-code" class="w-4 h-4"></i>
+                    <span>Descarcă index.html (Pentru Link Online)</span>
+                </button>
+                <p class="text-[11px] text-charcoal/60 text-center leading-snug">
+                    Urcă fișierul descărcat pe <strong>app.netlify.com/drop</strong> pentru a primi link-ul tău! Accesează-l cu <strong>?admin=1</strong> la final pentru a reveni aici.
+                </p>
+            </div>
+        </form>
+    </aside>
+
+    <!-- =====================================================================
+         2. CONȚINUTUL PRINCIPAL AL INVITAȚIEI
+         ===================================================================== -->
+    <main id="main-content" class="opacity-0 transition-opacity duration-1000">
+
+        <!-- HERO SECTION -->
+        <header class="relative min-h-[92vh] flex flex-col items-center justify-center text-center px-6 py-20 paper-texture overflow-hidden">
+            <div class="absolute inset-4 sm:inset-8 border border-gold/25 rounded-3xl pointer-events-none"></div>
+            <div class="absolute inset-6 sm:inset-10 border border-gold/15 rounded-2xl pointer-events-none"></div>
+
+            <svg class="w-16 h-16 text-sage/70 mb-6 animate-float" viewBox="0 0 64 64" fill="none">
+                <path d="M32 56C32 38 32 20 32 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M32 42C22 40 16 32 16 24C24 24 30 30 32 42Z" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.1"/>
+                <path d="M32 34C42 32 48 24 48 16C40 16 34 22 32 34Z" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.1"/>
+                <path d="M32 22C24 20 20 14 20 8C26 8 30 13 32 22Z" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.1"/>
+            </svg>
+
+            <p class="uppercase tracking-[0.35em] text-xs sm:text-sm text-goldDark font-medium mb-4">
+                Nuntă &amp; Botez
+            </p>
+
+            <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-normal text-charcoal tracking-tight leading-none">
+                Cătălin
+                <span class="block sm:inline font-serif italic text-gold text-4xl sm:text-6xl mx-2">&amp;</span>
+                Larisa
+            </h1>
+
+            <p class="font-serif text-2xl sm:text-3xl text-charcoal/85 mt-4">
+                împreună cu îngerașul nostru, <span class="italic font-semibold text-goldDark">Pavel Iris-Maia</span>
+            </p>
+
+            <div class="w-24 h-px bg-gold/50 my-8"></div>
+
+            <p class="font-serif italic text-xl sm:text-2xl text-charcoal/80 max-w-xl mx-auto leading-relaxed">
+                „Două inimi unite pentru totdeauna și o binecuvântare cerească pentru micuța noastră Iris-Maia.”
+            </p>
+
+            <div class="mt-8 space-y-1">
+                <p id="hero-date" class="uppercase tracking-[0.25em] text-sm sm:text-base font-semibold text-charcoal">
+                    Sâmbătă, 22 August 2026
+                </p>
+                <p id="hero-city" class="text-sm text-goldDark tracking-widest uppercase">
+                    Brașov
+                </p>
+            </div>
+
+            <a href="#povestea-noastra" class="mt-14 inline-flex flex-col items-center text-xs uppercase tracking-widest text-charcoal/50 hover:text-goldDark transition-colors">
+                <span>Descoperă detaliile</span>
+                <i data-lucide="chevron-down" class="w-5 h-5 mt-1 animate-bounce"></i>
+            </a>
+        </header>
+
+        <!-- CRONOMETRU INVERS (COUNTDOWN) -->
+        <section class="py-12 px-6 bg-champagne/60 border-y border-gold/20">
+            <div class="max-w-4xl mx-auto text-center">
+                <p class="uppercase tracking-[0.25em] text-xs text-goldDark font-semibold mb-6">Au mai rămas</p>
+                <div class="grid grid-cols-4 gap-3 sm:gap-6 max-w-xl mx-auto">
+                    <div class="bg-white/90 rounded-2xl p-4 sm:p-6 shadow-sm border border-gold/20">
+                        <span id="cd-days" class="block font-serif text-3xl sm:text-5xl font-semibold text-charcoal">00</span>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-widest text-charcoal/60 mt-1 block">Zile</span>
+                    </div>
+                    <div class="bg-white/90 rounded-2xl p-4 sm:p-6 shadow-sm border border-gold/20">
+                        <span id="cd-hours" class="block font-serif text-3xl sm:text-5xl font-semibold text-charcoal">00</span>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-widest text-charcoal/60 mt-1 block">Ore</span>
+                    </div>
+                    <div class="bg-white/90 rounded-2xl p-4 sm:p-6 shadow-sm border border-gold/20">
+                        <span id="cd-minutes" class="block font-serif text-3xl sm:text-5xl font-semibold text-charcoal">00</span>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-widest text-charcoal/60 mt-1 block">Minute</span>
+                    </div>
+                    <div class="bg-white/90 rounded-2xl p-4 sm:p-6 shadow-sm border border-gold/20">
+                        <span id="cd-seconds" class="block font-serif text-3xl sm:text-5xl font-semibold text-goldDark">00</span>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-widest text-charcoal/60 mt-1 block">Secunde</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECȚIUNEA INVITAȚIE & FAMILIE -->
+        <section id="povestea-noastra" class="py-20 sm:py-28 px-6">
+            <div class="max-w-4xl mx-auto text-center reveal">
+                <span class="uppercase tracking-[0.3em] text-xs text-sageDark font-semibold">Împreună cu cei dragi</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-normal text-charcoal mt-3 mb-8">
+                    Vă invităm să fiți alături de noi
+                </h2>
+
+                <p class="text-base sm:text-lg text-charcoal/80 leading-relaxed max-w-2xl mx-auto font-light">
+                    Cu inimile pline de recunoștință și bucurie, noi, <strong class="font-semibold text-charcoal">Cătălin și Larisa</strong>, alături de micuța noastră <strong class="font-semibold text-goldDark">Pavel Iris-Maia</strong>, vă invităm să celebrați alături de noi două momente sfinte: unirea destinelor noastre și creștinarea fiicei noastre.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-14">
+                    <!-- Nașii de Cununie -->
+                    <div class="p-8 rounded-3xl bg-white border border-gold/25 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-11 h-11 rounded-full bg-gold/10 text-goldDark flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="heart" class="w-5 h-5"></i>
+                        </div>
+                        <p class="uppercase tracking-[0.2em] text-xs text-goldDark font-semibold mb-2">Nașii de Cununie</p>
+                        <p id="display-nasi-cununie" class="font-serif text-2xl sm:text-3xl text-charcoal">Andrei &amp; Elena Popescu</p>
+                    </div>
+
+                    <!-- Nașii de Botez -->
+                    <div class="p-8 rounded-3xl bg-white border border-gold/25 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-11 h-11 rounded-full bg-sage/15 text-sageDark flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <p class="uppercase tracking-[0.2em] text-xs text-sageDark font-semibold mb-2">Nașii de Botez</p>
+                        <p id="display-nasi-botez" class="font-serif text-2xl sm:text-3xl text-charcoal">Mihai &amp; Ioana Ionescu</p>
+                    </div>
+
+                    <!-- Părinții -->
+                    <div class="md:col-span-2 p-8 rounded-3xl bg-white border border-gold/25 shadow-sm hover:shadow-md transition-shadow">
+                        <p class="uppercase tracking-[0.2em] text-xs text-goldDark font-semibold mb-3">Cu binecuvântarea părinților</p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-8 font-serif text-2xl text-charcoal">
+                            <span id="display-parinti-mire">Ion &amp; Maria</span>
+                            <span class="hidden sm:inline text-gold">•</span>
+                            <span id="display-parinti-mireasa">Vasile &amp; Ana</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROGRAMUL EVENIMENTULUI & LOCAȚII -->
+        <section id="program" class="py-20 sm:py-28 px-6 bg-champagne/40 border-t border-gold/15">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <span class="uppercase tracking-[0.3em] text-xs text-goldDark font-semibold">Când și Unde</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-normal text-charcoal mt-3">Programul Zilei</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Card 1: Ceremonia Religioasă -->
+                    <div class="reveal bg-white rounded-3xl p-8 sm:p-10 border border-gold/25 shadow-sm flex flex-col justify-between text-center">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-ivory border border-gold/30 flex items-center justify-center mx-auto mb-6 text-goldDark">
+                                <i data-lucide="church" class="w-7 h-7"></i>
+                            </div>
+                            <span id="display-church-time" class="inline-block px-4 py-1 rounded-full bg-gold/10 text-goldDark text-xs font-semibold uppercase tracking-widest mb-3">
+                                Ora 15:00
+                            </span>
+                            <h3 class="font-serif text-3xl text-charcoal mb-3">Cununia Religioasă &amp; Botezul</h3>
+                            <p id="display-church-name" class="text-charcoal/80 font-medium mb-2">
+                                Biserica Sfântul Nicolae, Brașov
+                            </p>
+                            <p class="text-sm text-charcoal/60 leading-relaxed mb-8">
+                                Ne vom uni destinele în fața lui Dumnezeu și o vom creștina pe micuța Pavel Iris-Maia, înconjurați de rugăciunile și zâmbetele voastre.
+                            </p>
+                        </div>
+
+                        <a id="map-link-church" href="https://www.google.com/maps/search/?api=1&query=Biserica+Sfantul+Nicolae+Brasov" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-2xl border border-gold text-goldDark font-medium text-sm hover:bg-gold hover:text-white transition-all">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span>Vezi pe Hartă</span>
+                        </a>
+                    </div>
+
+                    <!-- Card 2: Petrecerea -->
+                    <div class="reveal bg-white rounded-3xl p-8 sm:p-10 border border-gold/25 shadow-sm flex flex-col justify-between text-center">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-ivory border border-gold/30 flex items-center justify-center mx-auto mb-6 text-sageDark">
+                                <i data-lucide="wine" class="w-7 h-7"></i>
+                            </div>
+                            <span id="display-party-time" class="inline-block px-4 py-1 rounded-full bg-sage/15 text-sageDark text-xs font-semibold uppercase tracking-widest mb-3">
+                                Ora 18:30
+                            </span>
+                            <h3 class="font-serif text-3xl text-charcoal mb-3">Petrecerea</h3>
+                            <p id="display-party-name" class="text-charcoal/80 font-medium mb-2">
+                                Salonul Grand Ballroom, Brașov
+                            </p>
+                            <p class="text-sm text-charcoal/60 leading-relaxed mb-8">
+                                Continuăm sărbătoarea cu muzică bună, dans și voie bună până în zori, în cinstea familiei noastre.
+                            </p>
+                        </div>
+
+                        <a id="map-link-party" href="https://maps.app.goo.gl/mgW6nnqX5dP55YAx5" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-2xl bg-sage text-white font-medium text-sm hover:bg-sageDark transition-all shadow-sm">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span>Vezi pe Hartă</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECȚIUNEA CONFIRMARE PREZENȚĂ (RSVP) -->
+        <section id="rsvp" class="py-20 sm:py-28 px-6 paper-texture">
+            <div class="max-w-2xl mx-auto reveal">
+                <div class="bg-white rounded-3xl p-8 sm:p-12 border border-gold/30 shadow-xl">
+                    <div class="text-center mb-10">
+                        <span class="uppercase tracking-[0.3em] text-xs text-goldDark font-semibold">R.S.V.P.</span>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-normal text-charcoal mt-2 mb-3">Confirmă Prezența</h2>
+                        <p class="text-sm text-charcoal/70">
+                            Vă rugăm să ne confirmați prezența până la data de <strong id="display-rsvp-deadline" class="text-charcoal">1 August 2026</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Formular RSVP -->
+                    <form id="rsvp-form" onsubmit="handleRsvpSubmit(event)" class="space-y-6">
+                        <div>
+                            <label for="guest-name" class="block text-xs uppercase tracking-wider text-charcoal/75 font-semibold mb-2">Numele și Prenumele *</label>
+                            <input type="text" id="guest-name" required placeholder="Ex: Familia Popescu" class="w-full px-4 py-3.5 rounded-xl bg-ivory/70 border border-gold/30 text-charcoal placeholder:text-charcoal/35 focus:outline-none focus:border-gold transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-charcoal/75 font-semibold mb-2">Vei fi alături de noi? *</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="attendance" value="yes" checked onchange="toggleGuestFields(true)" class="peer sr-only">
+                                    <div class="p-4 rounded-xl border border-gold/30 text-center peer-checked:border-sage peer-checked:bg-sage/10 peer-checked:text-sageDark transition-all font-medium text-sm">
+                                        Da, cu mare drag!
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="attendance" value="no" onchange="toggleGuestFields(false)" class="peer sr-only">
+                                    <div class="p-4 rounded-xl border border-gold/30 text-center peer-checked:border-charcoal peer-checked:bg-charcoal/5 transition-all font-medium text-sm">
+                                        Din păcate, nu pot ajunge
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="attending-details" class="transition-all">
+                            <div>
+                                <label for="guest-count" class="block text-xs uppercase tracking-wider text-charcoal/75 font-semibold mb-2">Număr persoane</label>
+                                <select id="guest-count" class="w-full px-4 py-3 rounded-xl bg-ivory/70 border border-gold/30 text-charcoal focus:outline-none focus:border-gold">
+                                    <option value="1">1 Persoană</option>
+                                    <option value="2" selected>2 Persoane</option>
+                                    <option value="3">3 Persoane</option>
+                                    <option value="4">4 Persoane (Familie)</option>
+                                    <option value="5">5 Persoane</option>
+                                    <option value="6">6 Persoane</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="guest-message" class="block text-xs uppercase tracking-wider text-charcoal/75 font-semibold mb-2">Un gând bun pentru miri și pentru Iris-Maia (opțional)</label>
+                            <textarea id="guest-message" rows="3" placeholder="Scrie-ne un mesaj..." class="w-full px-4 py-3 rounded-xl bg-ivory/70 border border-gold/30 text-charcoal placeholder:text-charcoal/35 focus:outline-none focus:border-gold transition-colors"></textarea>
+                        </div>
+
+                        <button id="rsvp-submit-btn" type="submit" class="w-full py-4 rounded-2xl bg-charcoal text-ivory font-medium tracking-widest uppercase text-xs hover:bg-goldDark transition-all shadow-md cursor-pointer">
+                            Trimite Confirmarea
+                        </button>
+                    </form>
+
+                    <!-- Mesaj de confirmare după trimitere -->
+                    <div id="rsvp-success" class="hidden text-center py-8 space-y-4">
+                        <div class="w-16 h-16 rounded-full bg-sage/15 text-sageDark flex items-center justify-center mx-auto">
+                            <i data-lucide="heart" class="w-8 h-8 fill-sage/30"></i>
+                        </div>
+                        <h3 class="font-serif text-3xl text-charcoal">Mulțumim din suflet!</h3>
+                        <p id="rsvp-summary-text" class="text-sm text-charcoal/75 max-w-md mx-auto leading-relaxed"></p>
+
+                        <!-- Buton opțional WhatsApp dacă adminul a setat numărul -->
+                        <div id="whatsapp-confirm-box" class="hidden pt-2">
+                            <a id="whatsapp-confirm-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#25D366] text-white text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition-opacity shadow-md">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>Trimite confirmarea și pe WhatsApp</span>
+                            </a>
+                        </div>
+
+                        <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
+                            <button onclick="resetRsvpForm()" class="text-xs uppercase tracking-widest text-goldDark underline hover:text-charcoal cursor-pointer">
+                                Adaugă altă confirmare
+                            </button>
+                            <button id="success-admin-table-btn" onclick="toggleGuestsModal()" class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sage/15 text-sageDark text-xs font-semibold uppercase tracking-wider hover:bg-sage hover:text-white transition-colors cursor-pointer">
+                                <i data-lucide="table" class="w-3.5 h-3.5"></i>
+                                <span>Vezi Tabelul Invitaților</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="py-16 px-6 text-center border-t border-gold/20 bg-ivory">
+            <p class="font-serif italic text-3xl text-charcoal">Cătălin &amp; Larisa</p>
+            <p class="font-serif text-xl text-goldDark mt-1">împreună cu Pavel Iris-Maia</p>
+            <p class="text-xs uppercase tracking-[0.3em] text-charcoal/50 mt-4">Vă așteptăm cu drag să celebrăm împreună!</p>
+        </footer>
+    </main>
+
+    <!-- =====================================================================
+         JAVASCRIPT: ADMIN MODE, EXPORT HTML, BAZĂ DE DATE & CONFIRMĂRI ONLINE
+         ===================================================================== -->
+    <script>
+        lucide.createIcons();
+
+        // Supabase: cheia publishable poate fi folosită în browser; accesul este controlat prin RLS.
+        const SUPABASE_URL = 'https://kptrgxqdwqwvejwbculp.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_RIm0HSX3ji5mmyMdjZZImA_PwfoNk7M';
+        const ADMIN_UID = '076c5cbf-a72c-4c1c-819f-4b31b489f8ab';
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        let currentAdminSession = null;
+        let guestsCache = [];
+
+        // Verificăm dacă pagina este deschisă în modul Admin (?admin=1) sau local în editor
+        const urlParams = new URLSearchParams(window.location.search);
+        const isLocalPreview = window.location.protocol === 'about:' || window.location.hostname === '' || window.location.hostname === 'localhost';
+        const isAdminMode = urlParams.get('admin') === '1' || isLocalPreview;
+
+        if (isAdminMode) {
+            const adminControls = document.getElementById('admin-controls');
+            adminControls.classList.remove('hidden');
+            adminControls.classList.add('flex');
+            document.getElementById('success-admin-table-btn').classList.remove('hidden');
+        }
+
+        // Încărcăm configurația salvată în blocul JSON din HTML
+        let appConfig = {};
+        try {
+            appConfig = JSON.parse(document.getElementById('invitation-config').textContent);
+        } catch (e) {
+            console.error("Eroare la citirea configurației:", e);
+        }
+
+        function setAdminUi(session) {
+            currentAdminSession = session || null;
+            const isAuthorized = !!(session && session.user && session.user.id === ADMIN_UID);
+            const status = document.getElementById('admin-auth-status');
+            const loginFields = document.getElementById('admin-login-fields');
+            const logoutBtn = document.getElementById('admin-logout-btn');
+            const customizer = document.getElementById('customizer-form');
+            if (isAuthorized) {
+                status.textContent = 'Ești autentificat ca administrator. Modificările și confirmările pot fi gestionate în siguranță.';
+                loginFields.classList.add('hidden');
+                logoutBtn.classList.remove('hidden');
+                customizer.classList.remove('opacity-50', 'pointer-events-none');
+                loadGuestsFromSupabase();
+                subscribeToGuestChanges();
+            } else {
+                status.textContent = session ? 'Acest cont nu este administratorul autorizat.' : 'Autentifică-te cu utilizatorul administrator din Supabase.';
+                loginFields.classList.remove('hidden');
+                logoutBtn.classList.add('hidden');
+                customizer.classList.add('opacity-50', 'pointer-events-none');
+            }
+        }
+
+        async function adminSignIn() {
+            const email = document.getElementById('admin-login-email').value.trim();
+            const password = document.getElementById('admin-login-password').value;
+            const status = document.getElementById('admin-auth-status');
+            if (!email || !password) { status.textContent = 'Introdu emailul și parola.'; return; }
+            status.textContent = 'Se verifică autentificarea...';
+            const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+            if (error) { status.textContent = 'Autentificarea a eșuat: ' + error.message; return; }
+            if (!data.user || data.user.id !== ADMIN_UID) {
+                await supabaseClient.auth.signOut();
+                status.textContent = 'Contul autentificat nu are drepturi de administrator.';
+                return;
+            }
+            setAdminUi(data.session);
+        }
+
+        async function adminSignOut() {
+            await supabaseClient.auth.signOut();
+            setAdminUi(null);
+        }
+
+        async function loadInvitationSettings() {
+            const { data, error } = await supabaseClient
+                .from('invitation_settings').select('config').eq('id', 'main').maybeSingle();
+            if (!error && data && data.config) {
+                appConfig = { ...appConfig, ...data.config };
+                applyConfigToDOM();
+            } else if (error) {
+                console.warn('Setările online nu au putut fi încărcate:', error.message);
+            }
+        }
+
+        async function saveInvitationSettings() {
+            if (!currentAdminSession || currentAdminSession.user.id !== ADMIN_UID) {
+                alert('Autentifică-te ca administrator înainte de a salva modificările.');
+                return;
+            }
+            updateInvitationData();
+            const btn = document.getElementById('save-config-btn');
+            btn.disabled = true;
+            btn.querySelector('span').textContent = 'Se salvează...';
+            const { error } = await supabaseClient.from('invitation_settings').upsert({
+                id: 'main', config: appConfig, updated_at: new Date().toISOString()
+            }, { onConflict: 'id' });
+            btn.disabled = false;
+            btn.querySelector('span').textContent = 'Salvează modificările';
+            if (error) {
+                alert('Nu am putut salva setările: ' + error.message);
+                return;
+            }
+            alert('Modificările au fost salvate online!');
+        }
+
+        function applyConfigToDOM() {
+            document.getElementById('input-date-text').value = appConfig.dateText || '';
+            document.getElementById('input-countdown-date').value = appConfig.countdownDate || '2026-08-22T15:00';
+            document.getElementById('input-city').value = appConfig.city || '';
+            document.getElementById('input-nasi-cununie').value = appConfig.nasiCununie || '';
+            document.getElementById('input-nasi-botez').value = appConfig.nasiBotez || '';
+            document.getElementById('input-parinti-mire').value = appConfig.parintiMire || '';
+            document.getElementById('input-parinti-mireasa').value = appConfig.parintiMireasa || '';
+            document.getElementById('input-church-time').value = appConfig.churchTime || '';
+            document.getElementById('input-church-name').value = appConfig.churchName || '';
+            document.getElementById('input-party-time').value = appConfig.partyTime || '';
+            document.getElementById('input-party-name').value = appConfig.partyName || '';
+            document.getElementById('input-rsvp-deadline').value = appConfig.rsvpDeadline || '';
+            document.getElementById('input-admin-email').value = appConfig.adminEmail || '';
+            document.getElementById('input-admin-whatsapp').value = appConfig.adminWhatsapp || '';
+            updateInvitationData();
+        }
+
+        // 1. DESCHIDEREA INVITAȚIEI DIN SIGILIUL DE CEARĂ
+        function openInvitation() {
+            // Pornim muzica la apăsarea sigiliului: este o interacțiune explicită,
+            // acceptată de regulile de autoplay ale majorității browserelor.
+            startAmbientMusic();
+            const overlay = document.getElementById('envelope-overlay');
+            const mainContent = document.getElementById('main-content');
+
+            overlay.style.opacity = '0';
+            overlay.style.transform = 'scale(1.05)';
+
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                mainContent.classList.remove('opacity-0');
+                triggerScrollReveal();
+            }, 850);
+        }
+
+        // 2. CRONOMETRU ÎN TIMP REAL
+        let targetDate = new Date("2026-08-22T15:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                document.getElementById("cd-days").innerText = "00";
+                document.getElementById("cd-hours").innerText = "00";
+                document.getElementById("cd-minutes").innerText = "00";
+                document.getElementById("cd-seconds").innerText = "00";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("cd-days").innerText = String(days).padStart(2, '0');
+            document.getElementById("cd-hours").innerText = String(hours).padStart(2, '0');
+            document.getElementById("cd-minutes").innerText = String(minutes).padStart(2, '0');
+            document.getElementById("cd-seconds").innerText = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+
+        // 3. ANIMAȚII REVEAL LA DERULARE
+        function triggerScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+            reveals.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 80) {
+                    el.classList.add('active');
+                }
+            });
+        }
+        window.addEventListener('scroll', triggerScrollReveal);
+
+        // 4. PANOU DE PERSONALIZARE & EXPORT HTML PENTRU HOSTING
+        function toggleEditorDrawer() {
+            const drawer = document.getElementById('editor-drawer');
+            drawer.classList.toggle('translate-x-full');
+        }
+
+        function updateInvitationData() {
+            appConfig.dateText = document.getElementById('input-date-text').value;
+            appConfig.countdownDate = document.getElementById('input-countdown-date').value;
+            appConfig.city = document.getElementById('input-city').value;
+            appConfig.nasiCununie = document.getElementById('input-nasi-cununie').value;
+            appConfig.nasiBotez = document.getElementById('input-nasi-botez').value;
+            appConfig.parintiMire = document.getElementById('input-parinti-mire').value;
+            appConfig.parintiMireasa = document.getElementById('input-parinti-mireasa').value;
+            appConfig.churchTime = document.getElementById('input-church-time').value;
+            appConfig.churchName = document.getElementById('input-church-name').value;
+            appConfig.partyTime = document.getElementById('input-party-time').value;
+            appConfig.partyName = document.getElementById('input-party-name').value;
+            appConfig.rsvpDeadline = document.getElementById('input-rsvp-deadline').value;
+            appConfig.adminEmail = document.getElementById('input-admin-email').value.trim();
+            appConfig.adminWhatsapp = document.getElementById('input-admin-whatsapp').value.trim().replace(/[^0-9]/g, '');
+
+            document.getElementById('hero-date').innerText = appConfig.dateText;
+            document.getElementById('hero-city').innerText = appConfig.city;
+            document.getElementById('cover-date-display').innerText = `${appConfig.dateText} • ${appConfig.city}`;
+            document.getElementById('display-nasi-cununie').innerText = appConfig.nasiCununie;
+            document.getElementById('display-nasi-botez').innerText = appConfig.nasiBotez;
+            document.getElementById('display-parinti-mire').innerText = appConfig.parintiMire;
+            document.getElementById('display-parinti-mireasa').innerText = appConfig.parintiMireasa;
+            document.getElementById('display-church-time').innerText = appConfig.churchTime;
+            document.getElementById('display-church-name').innerText = appConfig.churchName;
+            document.getElementById('display-party-time').innerText = appConfig.partyTime;
+            document.getElementById('display-party-name').innerText = appConfig.partyName;
+            document.getElementById('display-rsvp-deadline').innerText = appConfig.rsvpDeadline;
+
+            document.getElementById('map-link-church').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(appConfig.churchName)}`;
+            document.getElementById('map-link-party').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(appConfig.partyName)}`;
+
+            if (appConfig.countdownDate) {
+                targetDate = new Date(appConfig.countdownDate).getTime();
+                updateCountdown();
+            }
+        }
+
+        // Generează și descarcă fișierul index.html cu toate modificările salvate permanent
+        function downloadUpdatedHTML() {
+            updateInvitationData();
+            const docClone = document.documentElement.cloneNode(true);
+
+            // Ne asigurăm că overlay-ul e vizibil și panourile sunt închise în fișierul exportat
+            const overlay = docClone.querySelector('#envelope-overlay');
+            if (overlay) {
+                overlay.style.opacity = '1';
+                overlay.style.transform = 'scale(1)';
+                overlay.style.display = 'flex';
+            }
+            const main = docClone.querySelector('#main-content');
+            if (main) main.classList.add('opacity-0');
+
+            const drawer = docClone.querySelector('#editor-drawer');
+            if (drawer) drawer.classList.add('translate-x-full');
+
+            const adminControls = docClone.querySelector('#admin-controls');
+            if (adminControls) {
+                adminControls.classList.add('hidden');
+                adminControls.classList.remove('flex');
+            }
+
+            // Salvăm JSON-ul actualizat în tag-ul script
+            const configScript = docClone.querySelector('#invitation-config');
+            if (configScript) {
+                configScript.textContent = '\n' + JSON.stringify(appConfig, null, 4) + '\n';
+            }
+
+            const htmlContent = '<!DOCTYPE html>\n' + docClone.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // 5. BAZĂ DE DATE RSVP ÎN SUPABASE
+        async function getGuestsDatabase() {
+            return guestsCache;
+        }
+
+        async function loadGuestsFromSupabase() {
+            if (!currentAdminSession || currentAdminSession.user.id !== ADMIN_UID) return;
+            const { data, error } = await supabaseClient
+                .from('rsvps').select('id,name,attending,guest_count,message,created_at')
+                .order('created_at', { ascending: false });
+            if (error) {
+                console.error('Eroare la încărcarea confirmărilor:', error);
+                return;
+            }
+            guestsCache = (data || []).map(row => ({
+                id: row.id, name: row.name, attending: row.attending,
+                count: row.guest_count, message: row.message || '',
+                timestamp: new Date(row.created_at).toLocaleString('ro-RO')
+            }));
+            renderGuestsDatabase();
+        }
+
+        let rsvpRealtimeChannel = null;
+        function subscribeToGuestChanges() {
+            if (rsvpRealtimeChannel) return;
+            rsvpRealtimeChannel = supabaseClient.channel('rsvps-admin-live')
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'rsvps' }, () => loadGuestsFromSupabase())
+                .subscribe();
+        }
+
+        function toggleGuestsModal() {
+            const modal = document.getElementById('guests-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                if (currentAdminSession && currentAdminSession.user.id === ADMIN_UID) loadGuestsFromSupabase();
+                else {
+                    document.getElementById('empty-db-message').textContent = 'Autentifică-te ca administrator din panoul Personalizează pentru a vedea confirmările.';
+                    document.getElementById('empty-db-message').classList.remove('hidden');
+                }
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        async function deleteGuestEntry(id) {
+            if (!currentAdminSession || currentAdminSession.user.id !== ADMIN_UID) {
+                alert('Nu ai drepturi pentru această acțiune.');
+                return;
+            }
+            if (!confirm('Ștergi această confirmare?')) return;
+            const { error } = await supabaseClient.from('rsvps').delete().eq('id', id);
+            if (error) { alert('Ștergerea a eșuat: ' + error.message); return; }
+            await loadGuestsFromSupabase();
+        }
+
+        function renderGuestsDatabase() {
+            const db = guestsCache;
+            const tbody = document.getElementById('guests-table-body');
+            const emptyMsg = document.getElementById('empty-db-message');
+
+            let totalPersons = 0, confirmedFamilies = 0, declinedFamilies = 0;
+            db.forEach(entry => {
+                if (entry.attending) { totalPersons += Number(entry.count) || 0; confirmedFamilies++; }
+                else declinedFamilies++;
+            });
+            document.getElementById('floating-total-guests').innerText = totalPersons;
+            document.getElementById('stat-confirmed-persons').innerText = totalPersons;
+            document.getElementById('stat-confirmed-families').innerText = confirmedFamilies;
+            document.getElementById('stat-declined-families').innerText = declinedFamilies;
+
+            if (db.length === 0) {
+                tbody.innerHTML = '';
+                emptyMsg.textContent = 'Nu există încă nicio confirmare înregistrată.';
+                emptyMsg.classList.remove('hidden');
+                return;
+            }
+            emptyMsg.classList.add('hidden');
+            tbody.innerHTML = db.map((entry, idx) => `
+                <tr class="hover:bg-ivory/70 transition-colors">
+                    <td class="py-3 px-4 text-charcoal/50 font-medium">${idx + 1}</td>
+                    <td class="py-3 px-4 font-semibold text-charcoal">${escapeHtml(entry.name)}</td>
+                    <td class="py-3 px-4">${entry.attending
+                        ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sage/15 text-sageDark text-xs font-semibold">Confirmat</span>'
+                        : '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-charcoal/10 text-charcoal/70 text-xs font-medium">Absent</span>'}</td>
+                    <td class="py-3 px-4 text-center font-bold text-charcoal">${entry.attending ? entry.count : '0'}</td>
+                    <td class="py-3 px-4 text-charcoal/75 max-w-xs truncate" title="${escapeHtml(entry.message || '-')}">${escapeHtml(entry.message || '—')}</td>
+                    <td class="py-3 px-4 text-xs text-charcoal/55 whitespace-nowrap">${escapeHtml(entry.timestamp)}</td>
+                    <td class="py-3 px-4 text-right">
+                        <button onclick="deleteGuestEntry('${entry.id}')" title="Șterge înregistrarea" class="p-1.5 rounded-lg text-charcoal/40 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </td>
+                </tr>`).join('');
+            lucide.createIcons();
+        }
+
+        function exportGuestsCSV() {
+            const db = guestsCache;
+            if (!db.length) return;
+            const headers = ['Nr.', 'Nume Invitat', 'Status', 'Numar Persoane', 'Mesaj', 'Data Confirmarii'];
+            const rows = db.map((item, idx) => [
+                idx + 1, `"${(item.name || '').replace(/"/g, '""')}"`,
+                item.attending ? 'Confirmat' : 'Nu participa',
+                item.attending ? item.count : 0,
+                `"${(item.message || '').replace(/"/g, '""')}"`, `"${item.timestamp}"`
+            ]);
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', 'Lista_Invitati_Catalin_Larisa_IrisMaia.csv');
+            document.body.appendChild(link); link.click(); document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function toggleGuestFields(isAttending) {
+            const details = document.getElementById('attending-details');
+            if (isAttending) {
+                details.style.opacity = '1';
+                details.style.pointerEvents = 'auto';
+            } else {
+                details.style.opacity = '0.4';
+                details.style.pointerEvents = 'none';
+            }
+        }
+
+        async function handleRsvpSubmit(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById('rsvp-submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Se trimite confirmarea...';
+
+            const name = document.getElementById('guest-name').value.trim();
+            const attendance = document.querySelector('input[name="attendance"]:checked').value;
+            const isAttending = attendance === 'yes';
+            const count = isAttending ? parseInt(document.getElementById('guest-count').value, 10) : 0;
+            const message = document.getElementById('guest-message').value.trim();
+
+            const now = new Date();
+            const timestamp = now.toLocaleDateString('ro-RO') + ' ' + now.toLocaleTimeString('ro-RO', { hour: '2-digit', minute: '2-digit' });
+
+            // 1. Salvare centralizată în Supabase
+            const { error: rsvpError } = await supabaseClient.from('rsvps').insert({
+                name: name,
+                attending: isAttending,
+                guest_count: count,
+                message: message
+            });
+            if (rsvpError) {
+                console.error('Nu s-a putut salva confirmarea:', rsvpError);
+                alert('Confirmarea nu a putut fi înregistrată. Te rugăm să încerci din nou.');
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'Trimite Confirmarea';
+                return;
+            }
+
+            // 2. Trimitere automată pe email dacă adminul a setat o adresă de email
+            if (appConfig.adminEmail) {
+                try {
+                    await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(appConfig.adminEmail)}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            _subject: `Confirmare Nuntă & Botez: ${name} (${isAttending ? count + ' pers.' : 'Absent'})`,
+                            Nume_Invitat: name,
+                            Participare: isAttending ? 'DA, va participa' : 'NU poate participa',
+                            Numar_Persoane: isAttending ? count : 0,
+                            Mesaj: message || 'Fără mesaj',
+                            Data_Confirmarii: timestamp
+                        })
+                    });
+                } catch (err) {
+                    console.warn("Notificarea email nu a putut fi trimisă:", err);
+                }
+            }
+
+            // 3. Configurare buton WhatsApp dacă adminul a setat numărul
+            const waBox = document.getElementById('whatsapp-confirm-box');
+            if (appConfig.adminWhatsapp) {
+                const waText = isAttending
+                    ? `Bună Cătălin & Larisa! Confirmăm prezența la nuntă și botezul lui Iris-Maia: ${name} (${count} ${count === 1 ? 'persoană' : 'persoane'}). ${message ? 'Mesaj: ' + message : ''}`
+                    : `Bună Cătălin & Larisa! Din păcate, ${name} nu putem ajunge la eveniment. ${message ? 'Mesaj: ' + message : ''}`;
+                document.getElementById('whatsapp-confirm-link').href = `https://wa.me/${appConfig.adminWhatsapp}?text=${encodeURIComponent(waText)}`;
+                waBox.classList.remove('hidden');
+            } else {
+                waBox.classList.add('hidden');
+            }
+
+            submitBtn.disabled = false;
+            submitBtn.innerText = 'Trimite Confirmarea';
+
+            const form = document.getElementById('rsvp-form');
+            const successBox = document.getElementById('rsvp-success');
+            const summaryText = document.getElementById('rsvp-summary-text');
+
+            form.classList.add('hidden');
+            successBox.classList.remove('hidden');
+
+            if (isAttending) {
+                summaryText.innerHTML = `Dragă <strong>${escapeHtml(name)}</strong>, am înregistrat confirmarea ta pentru <strong>${count} ${count == 1 ? 'persoană' : 'persoane'}</strong>. Abia așteptăm să ne vedem!`;
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 70,
+                        spread: 60,
+                        origin: { y: 0.7 },
+                        colors: ['#B89768', '#6E7F6E', '#EFE8DC']
+                    });
+                }
+            } else {
+                summaryText.innerHTML = `Dragă <strong>${escapeHtml(name)}</strong>, îți mulțumim că ne-ai anunțat. Răspunsul tău a fost înregistrat, iar gândurile tale bune ne bucură enorm!`;
+            }
+        }
+
+        function resetRsvpForm() {
+            document.getElementById('rsvp-form').reset();
+            toggleGuestFields(true);
+            document.getElementById('rsvp-form').classList.remove('hidden');
+            document.getElementById('rsvp-success').classList.add('hidden');
+        }
+
+        // Inițializare la încărcare
+        applyConfigToDOM();
+        loadInvitationSettings();
+        supabaseClient.auth.getSession().then(({ data }) => {
+            const session = data && data.session;
+            setAdminUi(session && session.user && session.user.id === ADMIN_UID ? session : null);
+        });
+        supabaseClient.auth.onAuthStateChange((_event, session) => {
+            setAdminUi(session && session.user && session.user.id === ADMIN_UID ? session : null);
+        });
+
+        // 6. MUZICĂ AMBIENTALĂ DELICATĂ (WEB AUDIO API)
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let chordInterval = null;
+
+        function setMusicButtonState(playing) {
+            const icon = document.getElementById('music-icon');
+            if (!icon) return;
+            icon.setAttribute('data-lucide', playing ? 'volume-2' : 'volume-x');
+            lucide.createIcons();
+        }
+
+        function startAmbientMusic() {
+            if (isMusicPlaying) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                const resumePromise = audioCtx.state === 'suspended' ? audioCtx.resume() : Promise.resolve();
+                resumePromise.then(() => {
+                    // Dacă browserul blochează autoplay, muzica va porni la
+                    // apăsarea sigiliului „Deschide invitația”.
+                    if (audioCtx.state !== 'running' || isMusicPlaying) return;
+                    isMusicPlaying = true;
+                    setMusicButtonState(true);
+                    playGentleArpeggio();
+                    chordInterval = setInterval(playGentleArpeggio, 4500);
+                }).catch(() => {
+                    isMusicPlaying = false;
+                    setMusicButtonState(false);
+                });
+            } catch (error) {
+                isMusicPlaying = false;
+                setMusicButtonState(false);
+            }
+        }
+
+        function toggleAmbientMusic() {
+            if (isMusicPlaying) {
+                isMusicPlaying = false;
+                clearInterval(chordInterval);
+                setMusicButtonState(false);
+            } else {
+                startAmbientMusic();
+            }
+        }
+
+        // Încercăm pornirea automată la încărcare. Browserul poate cere
+        // o interacțiune; în acest caz, apăsarea sigiliului pornește muzica.
+        window.addEventListener('load', startAmbientMusic);
+
+        function playGentleArpeggio() {
+            if (!isMusicPlaying || !audioCtx) return;
+            const chords = [
+                [261.63, 329.63, 392.00, 493.88],
+                [220.00, 261.63, 329.63, 392.00],
+                [174.61, 220.00, 261.63, 349.23],
+                [196.00, 246.94, 293.66, 392.00]
+            ];
+            const chord = chords[Math.floor(Math.random() * chords.length)];
+            chord.forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.value = freq;
+
+                const startTime = audioCtx.currentTime + idx * 0.45;
+                gain.gain.setValueAtTime(0.0001, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.03, startTime + 0.4);
+                gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 3.2);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(startTime);
+                osc.stop(startTime + 3.3);
+            });
+        }
+    </script>
+</body>
+</html>
